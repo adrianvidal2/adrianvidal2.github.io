@@ -5,6 +5,13 @@
 # > date-finish: end date (optional, for degrees in progress or ranges)
 # > credential-url: public URL to verify the credential (optional)
 
+- name: OSCP — Offensive Security Certified Professional
+  ca: OffSec
+  ca-url: https://www.offsec.com/
+  date: Oct 2026
+  credential-url: https://credentials.offsec.com/3f2a7d49-b294-434c-93d4-2ad458560321
+  logo: offsecLogo.svg
+
 - name: Master's Degree in Cybersecurity
   ca: Universidad Nacional de Educación a Distancia
   ca-url: https://www.uned.es/universidad/inicio.html
