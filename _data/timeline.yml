@@ -1,30 +1,32 @@
-# > title: Job title / role
-# > subtitle: Company or workplace
-# > subtitle-url: Company website
-# > date: Time span
-# > timeline-side: The side on which the entry is displayed: left or right
-# > Entries are ordered newest first, alternating sides
+# Work experience entries ordered newest first, alternating timeline sides
 
 - title: Cybersecurity Consultant
-  subtitle: dooingIT
+  subtitle: dooingIT Cybersecurity S.L.
   subtitle-url: https://dooingit.com/
-  date: Jun 2024 - Present
+  location: Santiago de Compostela
+  date: Jun 2024 – Present
   timeline-side: right
+  highlights:
+    - "Led internal & external pentests across 5+ client systems, uncovering critical/high vulnerabilities and delivering actionable remediation plans."
+    - "Fine-tuned and deployed local LLMs with strict security guardrails; engineered autonomous AI agents to automate security workflows."
+    - "Deployed Wazuh SIEM for continuous monitoring and built full-stack security tools with Next.js, TypeScript, and backend APIs."
 
 - title: Cybersecurity Engineer
   subtitle: Gradiant
   subtitle-url: https://www.gradiant.org/en/
-  date: Sep 2023 - May 2024
+  location: Vigo
+  date: Sep 2023 – May 2024
   timeline-side: left
+  highlights:
+    - "Engineered secure-by-design software solutions backed by comprehensive QA and security testing across the full SDLC."
+    - "Built backend CI pipelines and build automation workflows to harden releases alongside RESTful APIs, middleware, and Angular UIs."
 
-- title: Cybersecurity Intern
-  subtitle: dooingIT
+- title: Cybersecurity Consultant Intern
+  subtitle: dooingIT Cybersecurity S.L.
   subtitle-url: https://dooingit.com/
-  date: Mar 2023 - May 2023
+  location: Santiago de Compostela
+  date: Jun 2022 – Sep 2022 · Mar 2023 – May 2023
   timeline-side: right
-
-- title: Cybersecurity Intern
-  subtitle: dooingIT
-  subtitle-url: https://dooingit.com/
-  date: Jun 2022 - Sep 2022
-  timeline-side: left
+  highlights:
+    - "Delivered 3 security tool MVPs with offensive security and product teams using Git, AWS, and Azure."
+    - "Automated operational workflows and AKIRA evolutionary risk reports within Agile/Scrum sprints."

@@ -1,12 +1,26 @@
-<!-- <h1 class="title">{{site.about_me_title}}</h1>
-<p class="description" data-aos="fade-down">{{site.about_me_description}}</p> -->
-<!-- Codigo de section_about.me.html -->
-
 <div class="about-card">
-    {% if site.show_aboutme_card %}
-        <img src="/assets/img/avatar.png" alt="Tu Fotografía" class="card-image" data-aos="fade-down">
-        <h1 class="title">{{ site.about_me_title }}</h1>
-        <p class="description" data-aos="fade-down">{{ site.about_me_description }}</p>
-        
+  {% if site.show_aboutme_card %}
+    <img src="{{ "/assets/img/avatar.png" | prepend: site.baseurl }}" alt="Adrian Vidal Lorenzo portrait" class="card-image" width="180" height="180" data-aos="fade-down">
+    <h2 class="title">{{ site.about_me_title }}</h2>
+    <p class="description" data-aos="fade-down">{{ site.about_me_description }}</p>
+
+    {% if site.data.highlights %}
+      <div class="highlights-grid" data-aos="fade-up">
+        {% for item in site.data.highlights %}
+          <div class="highlight-stat neumorphism-card">
+            <span class="highlight-stat-value">{{ item.value }}</span>
+            <span class="highlight-stat-label">{{ item.label }}</span>
+          </div>
+        {% endfor %}
+      </div>
     {% endif %}
+
+    {% if site.location or site.languages %}
+      <p class="about-meta">
+        {% if site.location %}<span>{{ site.location }}</span>{% endif %}
+        {% if site.location and site.languages %}<span class="meta-sep">·</span>{% endif %}
+        {% if site.languages %}<span>{{ site.languages }}</span>{% endif %}
+      </p>
+    {% endif %}
+  {% endif %}
 </div>

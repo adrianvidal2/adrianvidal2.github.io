@@ -1,23 +1,25 @@
-<div id="landing">
+<header id="landing">
   <div class="landing-title">
+    {% if site.role_badge %}
+      <div class="landing-badge">{{ site.role_badge }}</div>
+    {% endif %}
     <h1>Hi, I&#39;m
-      <span class="highlight-title">{{site.username}}</span>,
+      <span class="highlight-title">{{ site.username }}</span>,
     </h1>
-    <h1>
-      <span id="txt-rotate" data-period="2000"
-        data-rotate='["{{site.typing_text}}", "discover my work."]'
-      >
-      </span>
-    </h1>
+    <p class="landing-subtitle" aria-live="polite">
+      <span id="txt-rotate" data-period="2200"
+        data-rotate='{{ site.typing_roles | default: "[\"Cybersecurity Consultant\", \"discover my work.\"]" }}'
+      ><span class="wrap">{{ site.typing_text }}</span></span>
+    </p>
     <div class="landing-icons">
       {% if site.email != null %}
-        <a class="social-link email" aria-label="My E-Mail" href="mailto:{{site.email}}">
-          <svg viewBox="0 0 200 200" class="circle">
+        <a class="social-link email" aria-label="Email Adrian Vidal" href="mailto:{{ site.email }}">
+          <svg viewBox="0 0 200 200" class="circle" aria-hidden="true">
             <circle cx="100" cy="100" r="80" />
           </svg>
           <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/solid.svg#envelope" | prepend: site.baseurl }}""></use>
+            <svg class="social-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <use x="12" y="12" width="24" height="24" xlink:href="{{ "/assets/img/icons.svg#envelope" | prepend: site.baseurl }}"></use>
             </svg>
           </div>
           <span class="label">E-Mail</span>
@@ -25,63 +27,31 @@
       {% endif %}
 
       {% if site.github_username != null %}
-        <a class="social-link" aria-label="My GitHub" target="_blank" rel="noreferrer"
-          href="https://github.com/{{site.github_username}}"
+        <a class="social-link" aria-label="GitHub profile" target="_blank" rel="noreferrer"
+          href="https://github.com/{{ site.github_username }}"
         >
-          <svg viewBox="0 0 200 200" class="circle">
+          <svg viewBox="0 0 200 200" class="circle" aria-hidden="true">
             <circle cx="100" cy="100" r="80" />
           </svg>
           <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/brands.svg#github" | prepend: site.baseurl }}"></use>
+            <svg class="social-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <use x="12" y="12" width="24" height="24" xlink:href="{{ "/assets/img/icons.svg#github" | prepend: site.baseurl }}"></use>
             </svg>
           </div>
           <span class="label">GitHub</span>
         </a>
       {% endif %}
 
-      {% if site.codepen_username != null %}
-        <a class="social-link" aria-label="My Codepen" target="_blank" rel="noreferrer"
-          href="https://codepen.io/{{site.codepen_username}}"
-        >
-          <svg viewBox="0 0 200 200" class="circle">
-            <circle cx="100" cy="100" r="80" />
-          </svg>
-          <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/brands.svg#codepen" | prepend: site.baseurl }}"></use>
-            </svg>
-          </div>
-          <span class="label">CodePen</span>
-        </a>
-      {% endif %}
-
-      {% if site.dev_username != null %}
-        <a class="social-link" aria-label="My DEV" target="_blank" rel="noreferrer"
-          href="https://dev.to/{{site.dev_username}}"
-        >
-          <svg viewBox="0 0 200 200" class="circle">
-            <circle cx="100" cy="100" r="80" />
-          </svg>
-          <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/brands.svg#dev" | prepend: site.baseurl }}"></use>
-            </svg>
-          </div>
-          <span class="label">DEV</span>
-        </a>
-      {% endif %}
-
       {% if site.linkedin_username != null %}
-        <a class="social-link linkedin" aria-label="My LinkedIn" target="_blank"
-          rel="noreferrer" href="https://www.linkedin.com/in/{{site.linkedin_username}}"
+        <a class="social-link linkedin" aria-label="LinkedIn profile" target="_blank"
+          rel="noreferrer" href="https://www.linkedin.com/in/{{ site.linkedin_username }}"
         >
-          <svg viewBox="0 0 200 200" class="circle">
+          <svg viewBox="0 0 200 200" class="circle" aria-hidden="true">
             <circle cx="100" cy="100" r="80" />
           </svg>
           <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/brands.svg#linkedin-in" | prepend: site.baseurl }}"></use>
+            <svg class="social-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <use x="12" y="12" width="24" height="24" xlink:href="{{ "/assets/img/icons.svg#linkedin-in" | prepend: site.baseurl }}"></use>
             </svg>
           </div>
           <span class="label">LinkedIn</span>
@@ -89,31 +59,31 @@
       {% endif %}
 
       {% if site.twitter_username != null %}
-        <a class="social-link twitter" aria-label="My Twitter" target="_blank"
-          rel="noreferrer" href="https://twitter.com/{{site.twitter_username}}"
+        <a class="social-link twitter" aria-label="X / Twitter profile" target="_blank"
+          rel="noreferrer" href="https://twitter.com/{{ site.twitter_username }}"
         >
-          <svg viewBox="0 0 200 200" class="circle">
+          <svg viewBox="0 0 200 200" class="circle" aria-hidden="true">
             <circle cx="100" cy="100" r="80" />
           </svg>
           <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/solid.svg#x-twitter" | prepend: site.baseurl }}"></use>
+            <svg class="social-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <use x="12" y="12" width="24" height="24" xlink:href="{{ "/assets/img/icons.svg#x-twitter" | prepend: site.baseurl }}"></use>
             </svg>
           </div>
-          <span class="label">Twitter</span>
+          <span class="label">X</span>
         </a>
       {% endif %}
 
       {% if site.yeswehack_url %}
-        <a class="social-link yeswehack" aria-label="My YesWeHack" target="_blank" rel="noreferrer"
-          href="{{site.yeswehack_url}}"
+        <a class="social-link yeswehack" aria-label="YesWeHack bug bounty profile" target="_blank" rel="noreferrer"
+          href="{{ site.yeswehack_url }}"
         >
-          <svg viewBox="0 0 200 200" class="circle">
+          <svg viewBox="0 0 200 200" class="circle" aria-hidden="true">
             <circle cx="100" cy="100" r="80" />
           </svg>
           <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/brands.svg#yeswehack" | prepend: site.baseurl }}"></use>
+            <svg class="social-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <use x="12" y="12" width="24" height="24" xlink:href="{{ "/assets/img/icons.svg#yeswehack" | prepend: site.baseurl }}"></use>
             </svg>
           </div>
           <span class="label">YesWeHack</span>
@@ -121,15 +91,15 @@
       {% endif %}
 
       {% if site.briefcase_username != null %}
-        <a class="social-link cv" aria-label="My CV" target="_blank"
-          rel="noreferrer" href="{{ site.cv_download_link }}"
+        <a class="social-link cv" aria-label="Download CV PDF" target="_blank"
+          rel="noreferrer" href="{{ site.cv_download_link | prepend: site.baseurl }}"
         >
-          <svg viewBox="0 0 200 200" class="circle">
+          <svg viewBox="0 0 200 200" class="circle" aria-hidden="true">
             <circle cx="100" cy="100" r="80" />
           </svg>
           <div class="social">
-            <svg class="social-svg" viewBox="0 0 48 48">
-              <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "/assets/img/solid.svg#briefcase" | prepend: site.baseurl }}"></use>
+            <svg class="social-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <use x="12" y="12" width="24" height="24" xlink:href="{{ "/assets/img/icons.svg#briefcase" | prepend: site.baseurl }}"></use>
             </svg>
           </div>
           <span class="label">CV</span>
@@ -137,4 +107,8 @@
       {% endif %}
     </div>
   </div>
-</div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+    <span>Scroll</span>
+    <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+  </a>
+</header>

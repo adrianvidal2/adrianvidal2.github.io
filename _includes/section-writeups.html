@@ -1,34 +1,78 @@
-<h1 class="title">{{ site.writeup_title }}</h1>
-<p class="subtitle">
-  Hunting on
-  {% for p in site.data.writeups %}
-    <a class="highlight-link" href="{{ p.url }}" target="_blank" rel="noreferrer">{{ p.name }}</a>{% unless forloop.last %} ·{% endunless %}
-  {% endfor %}
-</p>
+<h2 class="title">{{ site.writeup_title }}</h2>
 
-<div class="projects-wrapper">
-  {% for w in site.data.all-writeups %}
-    <div class="writeup-card neumorphism-card" data-aos="zoom-in-down">
-      <div class="writeup-card-head">
-        <h3>{{ w.name }}</h3>
-        {% if w.difficulty %}
-          <span class="diff-badge diff-{{ w.difficulty | downcase }}">{{ w.difficulty }}</span>
-        {% endif %}
+{% if site.yeswehack_url %}
+  <div class="bugbounty-banner neumorphism-card" data-aos="fade-up">
+    <div class="bugbounty-main">
+      <div class="bugbounty-header">
+        <span class="bugbounty-tag">KYC Verified Hunter</span>
+        <h3>YesWeHack — <code>brigogz</code></h3>
       </div>
-      <p class="project-desc">{{ w.description }}</p>
-      {% if w.tags %}
-        <div class="tag-wrapper">
-          {% for tag in w.tags %}
-            <span class="tag">{{ tag.tag }}</span>
-          {% endfor %}
-        </div>
-      {% endif %}
-      <div class="project-links">
-        <span class="writeup-platform">{{ w.web | upcase }}</span>
-        {% if w.page %}
-          <a class="project-github-btn" href="/pages/{{ w.page }}">leer writeup →</a>
-        {% endif %}
+      <p class="bugbounty-desc">
+        Active vulnerability researcher disclosing production security issues across public and private programs,
+        focusing on authorization, business logic, and web application security.
+      </p>
+      <div class="tag-wrapper bugbounty-cwes">
+        <span class="tag">CWE-284 · Access Control</span>
+        <span class="tag">CWE-639 · IDOR</span>
+        <span class="tag">CWE-287 · Auth</span>
+        <span class="tag">CWE-200 · Info Disclosure</span>
+        <span class="tag">CWE-364 · Race Conditions</span>
       </div>
     </div>
-  {% endfor %}
-</div>
+    <div class="bugbounty-action">
+      <a class="project-github-btn bugbounty-btn" href="{{ site.yeswehack_url }}" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use xlink:href="{{ "/assets/img/icons.svg#yeswehack" | prepend: site.baseurl }}"></use>
+        </svg>
+        Live Profile ↗
+      </a>
+    </div>
+  </div>
+{% endif %}
+
+{% if site.data.papers %}
+  <h3 class="subsection-label">Technical Papers</h3>
+  <div class="projects-wrapper">
+    {% for paper in site.data.papers %}
+      <div class="writeup-card paper-card neumorphism-card" data-aos="zoom-in-down">
+        <div class="project-head">
+          <h3>{{ paper.title }}</h3>
+          {% if paper.venue %}
+            <span class="project-category paper-venue">{{ paper.venue }}</span>
+          {% endif %}
+        </div>
+        <p class="project-desc">{{ paper.summary }}</p>
+        {% if paper.tags %}
+          <div class="tag-wrapper">
+            {% for tag in paper.tags %}
+              <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="project-links paper-links">
+          {% if paper.pdf_en %}
+            <a class="project-github-btn paper-pdf-btn" href="{{ paper.pdf_en }}" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <use xlink:href="{{ "/assets/img/icons.svg#external-link" | prepend: site.baseurl }}"></use>
+              </svg>
+              Paper (EN)
+            </a>
+          {% endif %}
+          {% if paper.pdf_es %}
+            <a class="project-github-btn" href="{{ paper.pdf_es }}" target="_blank" rel="noreferrer">
+              Paper (ES)
+            </a>
+          {% endif %}
+          {% if paper.repo %}
+            <a class="project-github-btn" href="{{ paper.repo }}" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <use xlink:href="{{ "/assets/img/icons.svg#github" | prepend: site.baseurl }}"></use>
+              </svg>
+              Code
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

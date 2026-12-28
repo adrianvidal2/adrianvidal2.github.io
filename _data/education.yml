@@ -1,0 +1,17 @@
+# Academic degrees
+
+- name: Master's Degree in Cybersecurity
+  institution: Universidad Nacional de Educación a Distancia (UNED)
+  institution-url: https://www.uned.es/
+  date: Sep 2025 – Sep 2026
+  thesis: "Penetration Testing Automation Using GenAI Agents (multi-agent RALPH loop, llama.cpp, Unsloth)"
+  focus: "ML for Cybersecurity, Malware Analysis, Cryptography, Critical Infrastructure Security, Ethical Hacking"
+  logo: unedLogo.png
+
+- name: Bachelor's Degree in Computer Science
+  institution: Universidade de Santiago de Compostela (USC)
+  institution-url: https://www.usc.gal/en
+  date: Sep 2019 – Jul 2023
+  thesis: "Code Obfuscation System for HIDS Bypass and Operational Analysis"
+  focus: "Software Engineering, Cybersecurity, Operating Systems, Networks, Parallel & Cloud Computing"
+  logo: usc.png

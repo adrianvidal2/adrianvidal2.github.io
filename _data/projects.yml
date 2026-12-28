@@ -1,36 +1,62 @@
-# > name: Name of your project
-# > descr: Description of your project
-# > github: Link to the repository
-# > demo: Link to a live demo (optional)
-# > tags: Technologies or topics you used
+# Featured public technical, AI security, and systems projects
 
-- name: Hunter_reporter
+- name: aegis-gw
+  category: AI Security · Rust
+  impact: "0.0 MiB GPU VRAM · 12.85 ms CPU p50 · IEEE Paper"
   descr: >-
-    Multi-agent platform that simplifies the deployment and management of AI agents
-    while providing easier access to Bug Bounty programs across multiple platforms.
+    Sovereign zero-VRAM AI control plane, reversible XChaCha20-Poly1305 anonymizer,
+    pure-Rust document DLP, and cognitive MCP firewall (35K LoC, 63 MiB Distroless).
+    Blocks prompt injection & MCP tool poisoning on CPU with a BLAKE3 hash-chained audit ledger.
+  github: https://github.com/adrianvidal2/aegis-gw
+  tags:
+    - tag: Rust
+    - tag: ONNX INT8
+    - tag: MCP Firewall
+    - tag: DLP
+    - tag: Zero-VRAM
+    - tag: BLAKE3
+
+- name: Aegis-Encoder v6.3
+  category: Hugging Face Model
+  impact: "140M ONNX INT8 · 98.7% XPIA · 98.0% Clinical NER"
+  descr: >-
+    Distilled multi-task mmBERT-small security encoder running strictly on CPU (172 MiB,
+    0.0 MiB VRAM). Performs multilingual PII & GDPR Art. 9 NER, pairwise indirect prompt
+    injection (XPIA) detection, and MCP tool poisoning defense in a single 12.85 ms pass.
+  huggingface: https://huggingface.co/brigogz/aegis-encoder-v6.3
+  tags:
+    - tag: ONNX Runtime
+    - tag: Selective-INT8
+    - tag: XPIA
+    - tag: PII NER
+    - tag: MCP Security
+
+- name: basalt-edge
+  category: LLM Systems · C++
+  impact: "95B MoE on 12 GB VRAM · up to 5.4× · IEEE Paper"
+  descr: >-
+    High-performance C++ fork of Basalt enabling 100% lossless 95B MXFP4 MoE inference
+    (64K context, zero swap) on a 12 GB VRAM laptop via O_DIRECT + io_uring CQE streaming,
+    L1/L2 DDR5 exclusivity, 4 KiB zero-copy ragged MXFP4 compaction, and 5-draft MTP speculation.
+  github: https://github.com/adrianvidal2/basalt-edge
+  tags:
+    - tag: C++
+    - tag: CUDA sm_120
+    - tag: io_uring
+    - tag: O_DIRECT
+    - tag: MXFP4
+    - tag: MoE Inference
+
+- name: Hunter Reporter
+  category: Bug Bounty · Open Source
+  impact: "Multi-agent orchestration & reporting"
+  descr: >-
+    Open-source multi-agent platform streamlining AI agent deployment, orchestration,
+    and structured vulnerability reporting across multiple Bug Bounty programs and
+    security research workflows.
   github: https://github.com/adrianvidal2/Hunter_reporter
   tags:
     - tag: TypeScript
-    - tag: AI agents
+    - tag: AI Agents
     - tag: Bug Bounty
-
-- name: Writeup
-  descr: >-
-    Writeups for TryHackMe and Hack The Box machines: methodology, enumeration,
-    exploitation and privilege escalation walkthroughs.
-  github: https://github.com/adrianvidal2/Writeup
-  tags:
-    - tag: Writeups
-    - tag: THM
-    - tag: HTB
-    - tag: Pentesting
-
-- name: interprete_bison
-  descr: >-
-    Mathematical expression interpreter built with Flex & Bison, covering the full
-    lexing, parsing and evaluation pipeline.
-  github: https://github.com/adrianvidal2/interprete_bison
-  tags:
-    - tag: C
-    - tag: Flex
-    - tag: Bison
+    - tag: Automation

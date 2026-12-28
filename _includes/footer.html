@@ -1,20 +1,20 @@
 <footer class="footer">
   <div class="footer-social">
-    <a href="mailto:{{ site.email }}" aria-label="Email" target="_blank" rel="noreferrer">
-      <svg viewBox="0 0 48 48"><use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="/assets/img/solid.svg#envelope"></use></svg>
+    <a href="mailto:{{ site.email }}" aria-label="Email">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="{{ "/assets/img/icons.svg#envelope" | prepend: site.baseurl }}"></use></svg>
     </a>
     <a href="https://github.com/{{ site.github_username }}" aria-label="GitHub" target="_blank" rel="noreferrer">
-      <svg viewBox="0 0 48 48"><use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="/assets/img/brands.svg#github"></use></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="{{ "/assets/img/icons.svg#github" | prepend: site.baseurl }}"></use></svg>
     </a>
     <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn" target="_blank" rel="noreferrer">
-      <svg viewBox="0 0 48 48"><use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="/assets/img/brands.svg#linkedin-in"></use></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="{{ "/assets/img/icons.svg#linkedin-in" | prepend: site.baseurl }}"></use></svg>
     </a>
-    <a href="https://twitter.com/{{ site.twitter_username }}" aria-label="Twitter" target="_blank" rel="noreferrer">
-      <svg viewBox="0 0 48 48"><use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="/assets/img/solid.svg#x-twitter"></use></svg>
+    <a href="https://twitter.com/{{ site.twitter_username }}" aria-label="X / Twitter" target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="{{ "/assets/img/icons.svg#x-twitter" | prepend: site.baseurl }}"></use></svg>
     </a>
     {% if site.yeswehack_url %}
     <a href="{{ site.yeswehack_url }}" aria-label="YesWeHack" target="_blank" rel="noreferrer">
-      <svg viewBox="0 0 48 48"><use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="/assets/img/brands.svg#yeswehack"></use></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="{{ "/assets/img/icons.svg#yeswehack" | prepend: site.baseurl }}"></use></svg>
     </a>
     {% endif %}
   </div>
@@ -24,37 +24,7 @@
   <p class="footer-built">
     Built with
     <a class="highlight-link" href="https://jekyllrb.com/" target="_blank" rel="noreferrer">Jekyll</a>
-    and powered by
+    and hosted on
     <a class="highlight-link" href="https://pages.github.com/" target="_blank" rel="noreferrer">GitHub Pages</a>
   </p>
 </footer>
-
-<!-- Google Analytics -->
-{% if site.google-analytics %}
-<script>
-  var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-  if (dnt != "1" && dnt != "yes") {
-    (function (i, s, o, g, r, a, m) {
-      i["GoogleAnalyticsObject"] = r;
-      (i[r] =
-        i[r] ||
-        function () {
-          (i[r].q = i[r].q || []).push(arguments);
-        }),
-        (i[r].l = 1 * new Date());
-      (a = s.createElement(o)), (m = s.getElementsByTagName(o)[0]);
-      a.async = 1;
-      a.src = g;
-      m.parentNode.insertBefore(a, m);
-    })(
-      window,
-      document,
-      "script",
-      "https://www.google-analytics.com/analytics.js",
-      "ga"
-    );
-    ga("create", "{{ site.google-analytics.id }}", "auto");
-    ga("send", "pageview");
-  }
-</script>
-{% endif %}

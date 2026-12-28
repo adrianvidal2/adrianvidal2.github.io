@@ -1,23 +1,53 @@
-<h1 class="title">{{site.certification_title}}</h1>
-{% for event in site.data.certifications %}
-    <div class="certification-box" data-aos="zoom-in">
-        <a href="{{event.ca-url}}">
-            <img src="/assets/img/logos-certifications/{{event.logo}}">
+<h2 class="title">{{ site.certification_title }}</h2>
+
+<div class="credentials-block">
+  <h3 class="subsection-label">Security Certifications</h3>
+  <div class="cert-list">
+    {% for event in site.data.certifications %}
+      <div class="certification-box{% if event.featured %} certification-featured{% endif %}" data-aos="zoom-in">
+        <a class="cert-logo-link" href="{{ event.ca-url }}" target="_blank" rel="noreferrer" aria-label="{{ event.ca }}">
+          <img src="{{ '/assets/img/logos-certifications/' | append: event.logo | prepend: site.baseurl }}" alt="{{ event.ca }} logo" loading="lazy">
         </a>
         <div class="content">
-            <span class="certification_title">{{event.name}}</span>
-            <a href="{{event.ca-url}}">
-                <span class="ca">{{event.ca}}</span>
-            </a>
-            {% if event.credential-url %}
-                <a class="credential-link highlight-link" href="{{event.credential-url}}" target="_blank" rel="noreferrer">Show credential</a>
+          <div class="cert-title-row">
+            <span class="certification_title">{{ event.name }}</span>
+            {% if event.featured %}
+              <span class="featured-pill">Core Cert</span>
             {% endif %}
+          </div>
+          <a class="ca" href="{{ event.ca-url }}" target="_blank" rel="noreferrer">{{ event.ca }}</a>
+          {% if event.credential-url %}
+            <a class="credential-link highlight-link" href="{{ event.credential-url }}" target="_blank" rel="noreferrer">Verify credential ↗</a>
+          {% endif %}
         </div>
+        <span class="certification-date">{{ event.date }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
 
-        {% if event.date-finish %} 
-            <span class="certification-date">{{event.date}} - {{event.date-finish}}</span>
-        {% else %}
-            <span class="certification-date">{{event.date}}</span>
-        {% endif %}
+{% if site.data.education %}
+  <div class="credentials-block">
+    <h3 class="subsection-label">Academic Education</h3>
+    <div class="cert-list">
+      {% for edu in site.data.education %}
+        <div class="certification-box education-box" data-aos="zoom-in">
+          <a class="cert-logo-link" href="{{ edu.institution-url }}" target="_blank" rel="noreferrer" aria-label="{{ edu.institution }}">
+            <img src="{{ '/assets/img/logos-certifications/' | append: edu.logo | prepend: site.baseurl }}" alt="{{ edu.institution }} logo" loading="lazy">
+          </a>
+          <div class="content">
+            <span class="certification_title">{{ edu.name }}</span>
+            <a class="ca" href="{{ edu.institution-url }}" target="_blank" rel="noreferrer">{{ edu.institution }}</a>
+            {% if edu.thesis %}
+              <p class="edu-thesis"><strong>Thesis:</strong> {{ edu.thesis }}</p>
+            {% endif %}
+            {% if edu.focus %}
+              <p class="edu-focus">{{ edu.focus }}</p>
+            {% endif %}
+          </div>
+          <span class="certification-date">{{ edu.date }}</span>
+        </div>
+      {% endfor %}
     </div>
-{% endfor %}
+  </div>
+{% endif %}

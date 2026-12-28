@@ -7,3 +7,4 @@ node_modules
 .prettierignore
 .jekyll-metadata
 refresh.sh
+cv/

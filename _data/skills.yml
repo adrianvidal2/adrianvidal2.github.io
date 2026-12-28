@@ -1,16 +1,58 @@
-# Grupos de skills mostrados como tarjetas en la sección Skills
-# > title: categoría
-# > icon: id del icono en assets/img (opcional)
-# > items: lista de tecnologías
+# Skill categories rendered as cards in the Skills section
 
-- title: Pentesting & Security
-  items: [Burp Suite, Kali Linux, Wazuh, Nmap, OWASP, OSINT]
+- title: Offensive & Defensive Security
+  items:
+    - Penetration Testing
+    - Bug Bounty
+    - AI Red Teaming
+    - MCP Security
+    - Document DLP
+    - Wazuh SIEM
+    - Burp Suite
+    - Metasploit
+    - Nmap
+    - Kali Linux
 
-- title: Languages
-  items: [Python, TypeScript, Java, C, Bash, JavaScript, C++]
+- title: AI, ML & Guardrails
+  items:
+    - Local LLMs & Fine-Tuning
+    - AI Guardrails
+    - Prompt Injection (XPIA)
+    - PII NER
+    - Multi-Agent Systems
+    - PyTorch
+    - ONNX Runtime
+    - Unsloth
+    - vLLM
+    - llama.cpp
+    - HuggingFace
+    - LangChain
 
-- title: AI & LLMs
-  items: [LangChain, PyTorch, HuggingFace, vLLM, llama.cpp, Unsloth, scikit-learn, MCP]
+- title: Languages & Systems
+  items:
+    - Rust
+    - C++
+    - CUDA
+    - Python
+    - TypeScript
+    - JavaScript
+    - Next.js
+    - Java
+    - C
+    - Bash
+    - Linux (io_uring)
 
-- title: Cloud & DevOps
-  items: [Docker, Kubernetes, Git, Elasticsearch, Azure, GCP, AWS]
+- title: Cloud, DevOps & Data
+  items:
+    - Docker
+    - Kubernetes
+    - Helm
+    - CI/CD
+    - Git
+    - AWS
+    - Azure
+    - GCP
+    - Redis
+    - Elasticsearch
+    - PostgreSQL
+    - MongoDB

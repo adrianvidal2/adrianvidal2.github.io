@@ -1,50 +1,40 @@
-<h1 class="title">{{site.timeline_title}}</h1>
+<h2 class="title">{{ site.timeline_title }}</h2>
 <p class="subtitle">
-  For more information, have a look at my
-  <a class="highlight-link" href="{{site.cv_download_link}}" target="_blank" rel="noreferrer">
-    curriculum vitae
+  For full details, view my
+  <a class="highlight-link" href="{{ site.cv_download_link | prepend: site.baseurl }}" target="_blank" rel="noreferrer">
+    curriculum vitae (PDF)
   </a>.
 </p>
 
 <div class="timeline-wrapper">
   <ul class="timeline">
     {% for event in site.data.timeline %}
-      {% if event.timeline-side == 'right'%}
-        <li>
-          <div class="direction-r">
-            <div class="flag-wrapper">
-              <span class="hexagon"></span>
-              <span class="time" data-aos="zoom-in">{{event.date}}</span>
-              <div class="neumorphism-card", data-aos="zoom-in-left">
-                <span class="charge-text">{{event.title}}</span>   
-                <a href="{{event.subtitle-url}}">
-                  <span class="company-text">{{event.subtitle}}</span>
-                </a>       
-              </div>
-              
-            </div>
-          </div>
-        </li>
-    {% endif %}
-
-    {% if event.timeline-side == 'left'%}
       <li>
-        <div class="direction-l">
+        <div class="{% if event.timeline-side == 'right' %}direction-r{% else %}direction-l{% endif %}">
           <div class="flag-wrapper">
-            <span class="hexagon"></span>
-            <span class="time" data-aos="zoom-in">{{event.date}}</span>
-              <div class="neumorphism-card", data-aos="zoom-in-left">
-                <span class="charge-text-left">{{event.title}}</span>
-                <a href="{{event.subtitle-url}}">
-                  <span class="company-text">{{event.subtitle}}</span>
-                </a>  
+            <span class="hexagon" aria-hidden="true"></span>
+            <span class="time" data-aos="zoom-in">{{ event.date }}</span>
+            <div class="timeline-card neumorphism-card" data-aos="fade-up">
+              <div class="timeline-card-head">
+                <h3 class="charge-text">{{ event.title }}</h3>
+                <div class="company-row">
+                  <a class="company-link" href="{{ event.subtitle-url }}" target="_blank" rel="noreferrer">{{ event.subtitle }}</a>
+                  {% if event.location %}
+                    <span class="company-location">· {{ event.location }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              {% if event.highlights %}
+                <ul class="timeline-highlights">
+                  {% for item in event.highlights %}
+                    <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
             </div>
-            
           </div>
         </div>
-    </li>
-    {% endif %}
+      </li>
     {% endfor %}
-
   </ul>
 </div>

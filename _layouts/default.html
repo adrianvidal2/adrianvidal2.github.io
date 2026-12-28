@@ -8,14 +8,16 @@
 
   <title>{{ site.title }}</title>
   <meta name="description" content="{{ site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
 
   <link rel="apple-touch-icon" sizes="180x180" href="{{ "/assets/favicon/apple-touch-icon.png" | prepend: site.baseurl }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/favicon/favicon-32x32.png" | prepend: site.baseurl }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ "/assets/favicon/favicon-16x16.png" | prepend: site.baseurl }}">
   <link rel="manifest" href="{{ "/assets/favicon/site.webmanifest" | prepend: site.baseurl }}">
+  <meta name="theme-color" content="#2b2d2f">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}">
+  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
   <meta property="og:title" content="{{ site.title }}">
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/og-image.png">
@@ -25,62 +27,73 @@
   <meta name="twitter:description" content="{{ site.description }}">
   <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/og-image.png">
 
-  <link rel="stylesheet" href="{{ "/assets/css/main.min.css" | prepend: site.baseurl }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{{ "/assets/css/vendors.min.css" | prepend: site.baseurl }}">
+  <link rel="stylesheet" href="{{ "/assets/css/main.min.css" | prepend: site.baseurl }}">
 
-  <script src="{{ "/assets/js/vendors.min.js" | prepend: site.baseurl }}"></script>
-  <script src="{{ "/assets/js/app.min.js" | prepend: site.baseurl }}"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Adrián Vidal Lorenzo",
+    "url": "{{ site.url }}",
+    "jobTitle": "Cybersecurity & AI Systems Engineer",
+    "email": "mailto:{{ site.email }}",
+    "sameAs": [
+      "https://github.com/{{ site.github_username }}",
+      "https://www.linkedin.com/in/{{ site.linkedin_username }}",
+      "https://twitter.com/{{ site.twitter_username }}",
+      "{{ site.yeswehack_url }}"
+    ]
+  }
+  </script>
+
+  <script defer src="{{ "/assets/js/vendors.min.js" | prepend: site.baseurl }}"></script>
+  <script defer src="{{ "/assets/js/app.min.js" | prepend: site.baseurl }}"></script>
 </head>
 
 <body>
-  <div class="scroll-progress" id="scroll-progress"></div>
-  <div id="preloader">
-    <div class="load">
-      <hr />
-      <hr />
-      <hr />
-      <hr />
-    </div>
-  </div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   {% include menu.html %}
   {% include landing-page.html %}
-  <div class="layout">
-    {%if site.show_aboutme_card %}
+  <main class="layout">
+    {% if site.show_aboutme_card %}
       <section id="about" class="card neumorphism-card-big">
         {% include section-aboutme.html %}
       </section>
     {% endif %}
-    {%if site.show_skills_card %}
-      <section class="card neumorphism-card-big">
+    {% if site.show_skills_card %}
+      <section id="skills" class="card neumorphism-card-big">
         {% include section-skills.html %}
       </section>
     {% endif %}
-    {%if site.show_timeline_card %}
+    {% if site.show_timeline_card %}
       <section id="experience" class="card neumorphism-card-big">
         {% include section-timeline.html %}
       </section>
     {% endif %}
-    {%if site.show_certification_card %}
+    {% if site.show_certification_card %}
       <section id="education" class="card neumorphism-card-big">
-        {%include section-certifications.html %}
+        {% include section-certifications.html %}
       </section>
     {% endif %}
-    {%if site.show_projects_card %}
+    {% if site.show_projects_card %}
       <section id="projects" class="card neumorphism-card-big">
         {% include section-projects.html %}
       </section>
     {% endif %}
-    {%if site.show_writeup_card %}
-      <section id="writeups" class="card neumorphism-card-big">
-        {%include section-writeups.html %}
+    {% if site.show_writeup_card %}
+      <section id="research" class="card neumorphism-card-big">
+        {% include section-writeups.html %}
       </section>
     {% endif %}
-    {%if site.show_contact_card %}
-      <section class="card neumorphism-card-big">
+    {% if site.show_contact_card %}
+      <section id="contact" class="card neumorphism-card-big">
         {% include section-contact.html %}
       </section>
     {% endif %}
     {% include footer.html %}
-  </div>
+  </main>
 </body>
 </html>

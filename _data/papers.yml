@@ -1,0 +1,34 @@
+# Technical research papers (IEEE format)
+
+- title: "Aegis-GW: A Sovereign Zero-VRAM AI Control Plane, Reversible Anonymizer, and Cognitive MCP Firewall"
+  venue: "IEEE Paper · 8 pages"
+  summary: >-
+    Presents a pure-Rust zero-VRAM AI security gateway combining Tier-0 SIMD redaction,
+    pure-Rust document DLP, a distilled 140M Selective-INT8 ONNX encoder (12.85 ms CPU p50),
+    BLAKE3 MCP tool pinning, Information Flow Control, and a hash-chained audit ledger.
+  pdf_en: https://github.com/adrianvidal2/aegis-gw/blob/main/paper/aegis_gw_ieee.pdf
+  pdf_es: https://github.com/adrianvidal2/aegis-gw/blob/main/paper/aegis_gw_ieee_es.pdf
+  repo: https://github.com/adrianvidal2/aegis-gw
+  tags:
+    - AI Security
+    - Zero-VRAM
+    - MCP Firewall
+    - ONNX INT8
+    - Rust
+
+- title: "Basalt-Edge: Lossless 95B MXFP4 MoE Inference on 12 GB VRAM Laptops"
+  venue: "IEEE Paper"
+  summary: >-
+    Introduces a 100% lossless three-tier NVMe-to-VRAM hierarchy using O_DIRECT + io_uring
+    CQE streaming, global exclusive L1/L2 DDR5 caching, 4 KiB zero-copy ragged MXFP4
+    compaction, and adaptive 5-draft MTP speculation — up to 5.4× speedup with zero swap.
+  pdf_en: https://github.com/adrianvidal2/basalt-edge/blob/edge-direct/docs/paper/mistral5_basalt_ieee_en.pdf
+  pdf_es: https://github.com/adrianvidal2/basalt-edge/blob/edge-direct/docs/paper/mistral5_basalt_ieee.pdf
+  repo: https://github.com/adrianvidal2/basalt-edge
+  tags:
+    - LLM Inference
+    - MoE
+    - io_uring
+    - O_DIRECT
+    - MXFP4
+    - C++
