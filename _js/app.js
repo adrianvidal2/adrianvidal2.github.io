@@ -99,7 +99,14 @@
       })
       .filter(Boolean);
 
-    if (!sections.length) return;
+    if (!sections.length) {
+      if (window.location.pathname.indexOf('/research') === 0) {
+        navLinks.forEach(function (l) {
+          l.classList.toggle('active', l.getAttribute('href') === '/#research');
+        });
+      }
+      return;
+    }
 
     function updateActive() {
       var scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
@@ -184,9 +191,9 @@
     });
   }
 
-  /* Code copy buttons & image lightbox on writeup pages */
-  function initWriteupEnhancements() {
-    var prose = document.querySelector('.writeup-prose');
+  /* Research article enhancements: Copy buttons, responsive tables & sticky TOC */
+  function initResearchEnhancements() {
+    var prose = document.querySelector('.research-prose, .writeup-prose');
     if (!prose) return;
 
     prose.querySelectorAll('pre').forEach(function (pre) {
@@ -214,6 +221,14 @@
       wrapper.appendChild(btn);
     });
 
+    prose.querySelectorAll('table').forEach(function (table) {
+      if (table.parentNode.classList.contains('table-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
     var lightbox = document.getElementById('lightbox');
     var lbImg = document.getElementById('lightbox-img');
     var lbCaption = document.getElementById('lightbox-caption');
@@ -226,7 +241,9 @@
       img.addEventListener('click', function () {
         lbImg.src = img.src;
         lbImg.alt = img.alt || '';
-        if (lbCaption) lbCaption.textContent = img.alt || '';
+        var fig = img.closest('figure');
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        if (lbCaption) lbCaption.textContent = (cap ? cap.textContent : img.alt) || '';
         lightbox.hidden = false;
         document.body.style.overflow = 'hidden';
       });
@@ -245,6 +262,50 @@
         if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
       });
     }
+
+    var tocList = document.getElementById('research-toc-list');
+    if (tocList) {
+      var headings = Array.prototype.slice.call(prose.querySelectorAll('h2'));
+      var tocItems = [];
+      headings.forEach(function (h, idx) {
+        if (!h.id) {
+          var slug = h.textContent
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+          h.id = slug || 'section-' + idx;
+        }
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        tocList.appendChild(a);
+        tocItems.push({ el: h, link: a });
+      });
+
+      if (tocItems.length) {
+        function updateToc() {
+          var scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
+          var atBottom =
+            window.innerHeight + scrollPos >=
+            document.documentElement.scrollHeight - 24;
+          var active = atBottom ? tocItems[tocItems.length - 1] : tocItems[0];
+          if (!atBottom) {
+            for (var i = 0; i < tocItems.length; i++) {
+              if (tocItems[i].el.getBoundingClientRect().top <= 160) {
+                active = tocItems[i];
+              }
+            }
+          }
+          tocItems.forEach(function (item) {
+            item.link.classList.toggle('active', item === active);
+          });
+        }
+        window.addEventListener('scroll', updateToc, { passive: true });
+        window.addEventListener('resize', updateToc, { passive: true });
+        window.addEventListener('hashchange', updateToc);
+        updateToc();
+      }
+    }
   }
 
   function init() {
@@ -252,7 +313,7 @@
     initProgress();
     initScrollSpy();
     initCopyEmail();
-    initWriteupEnhancements();
+    initResearchEnhancements();
 
     /* Particles on landing hero */
     if (

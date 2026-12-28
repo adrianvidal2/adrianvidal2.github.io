@@ -8,7 +8,8 @@ Built with Jekyll using a dark neumorphic design showcasing offensive security (
 
 - `_config.yml` — Site metadata, bio, social links, and section toggles
 - `_data/` — Structured YAML content (`highlights.yml`, `skills.yml`, `timeline.yml`, `certifications.yml`, `education.yml`, `projects.yml`, `papers.yml`)
-- `_layouts/default.html` — Main single-page layout with SEO & JSON-LD metadata
+- `_layouts/` — Main single-page layout (`default.html`) and engineering deep-dive layout (`research.html`)
+- `_research/` & `research/` — Technical deep-dive articles and `/research/` index page
 - `_includes/` — Modular section templates
 - `_sass/main.scss` & `assets/css/main.min.css` — Stylesheets
 - `_js/app.js` & `assets/js/app.min.js` — Client-side interactivity (particles, typing effect, scroll spy, clipboard copy)

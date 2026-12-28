@@ -1,0 +1,99 @@
+---
+layout: null
+permalink: /research/
+---
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Research &amp; Technical Deep Dives | {{ site.username }}</title>
+  <meta name="description" content="Engineering deep dives and IEEE technical papers on zero-VRAM AI security gateways, MCP firewalls, and lossless edge MoE LLM inference.">
+  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/research/">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "/assets/favicon/apple-touch-icon.png" | prepend: site.baseurl }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/favicon/favicon-32x32.png" | prepend: site.baseurl }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "/assets/favicon/favicon-16x16.png" | prepend: site.baseurl }}">
+  <link rel="manifest" href="{{ "/assets/favicon/site.webmanifest" | prepend: site.baseurl }}">
+  <meta name="theme-color" content="#2b2d2f">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ "/assets/css/vendors.min.css" | prepend: site.baseurl }}">
+  <link rel="stylesheet" href="{{ "/assets/css/main.min.css" | prepend: site.baseurl }}">
+
+  <script defer src="{{ "/assets/js/vendors.min.js" | prepend: site.baseurl }}"></script>
+  <script defer src="{{ "/assets/js/app.min.js" | prepend: site.baseurl }}"></script>
+</head>
+
+<body class="research-page">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  {% include menu.html %}
+
+  <header class="research-hero research-index-hero">
+    <div class="research-hero-inner">
+      <a class="research-back-link" href="{{ "/" | prepend: site.baseurl }}">← Back to Portfolio</a>
+      <div class="research-meta-row">
+        <span class="research-pill research-pill-accent">Engineering Research</span>
+        <span class="research-pill">IEEE Technical Papers</span>
+      </div>
+      <h1 class="research-hero-title">Research &amp; Deep Dives</h1>
+      <p class="research-hero-subtitle">
+        Architectural breakdowns, controlled benchmarks, and documented negative results behind my AI security and low-level LLM systems work.
+      </p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card neumorphism-card-big">
+      <div class="projects-wrapper">
+        {% for paper in site.data.papers %}
+          <div class="writeup-card paper-card neumorphism-card">
+            <div class="project-head">
+              <h3>{{ paper.title }}</h3>
+              {% if paper.venue %}
+                <span class="project-category paper-venue">{{ paper.venue }}</span>
+              {% endif %}
+            </div>
+            {% if paper.reading_time %}
+              <p class="project-impact">{{ paper.reading_time }}</p>
+            {% endif %}
+            <p class="project-desc">{{ paper.summary }}</p>
+            {% if paper.tags %}
+              <div class="tag-wrapper">
+                {% for tag in paper.tags %}
+                  <span class="tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <div class="project-links paper-links">
+              {% if paper.deep_dive %}
+                <a class="project-github-btn paper-primary-btn" href="{{ paper.deep_dive | prepend: site.baseurl }}">Read Deep Dive →</a>
+              {% endif %}
+              {% if paper.pdf_en %}
+                <a class="project-github-btn" href="{{ paper.pdf_en }}" target="_blank" rel="noreferrer">PDF (EN) ↗</a>
+              {% endif %}
+              {% if paper.pdf_es %}
+                <a class="project-github-btn" href="{{ paper.pdf_es }}" target="_blank" rel="noreferrer">PDF (ES) ↗</a>
+              {% endif %}
+              {% if paper.repo %}
+                <a class="project-github-btn" href="{{ paper.repo }}" target="_blank" rel="noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <use xlink:href="{{ "/assets/img/icons.svg#github" | prepend: site.baseurl }}"></use>
+                  </svg>
+                  Code
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% include footer.html %}
+  </main>
+</body>
+</html>

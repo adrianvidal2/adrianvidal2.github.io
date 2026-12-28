@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{{ page.title }} | {{ site.username }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "/assets/favicon/apple-touch-icon.png" | prepend: site.baseurl }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/favicon/favicon-32x32.png" | prepend: site.baseurl }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "/assets/favicon/favicon-16x16.png" | prepend: site.baseurl }}">
+  <link rel="manifest" href="{{ "/assets/favicon/site.webmanifest" | prepend: site.baseurl }}">
+  <meta name="theme-color" content="#2b2d2f">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
+  <meta property="og:title" content="{{ page.title }} | {{ site.username }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title }}">
+  <meta name="twitter:description" content="{{ page.description }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ "/assets/css/vendors.min.css" | prepend: site.baseurl }}">
+  <link rel="stylesheet" href="{{ "/assets/css/main.min.css" | prepend: site.baseurl }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "{{ page.title }}",
+    "description": "{{ page.description }}",
+    "author": {
+      "@type": "Person",
+      "name": "Adrián Vidal Lorenzo",
+      "url": "{{ site.url }}"
+    },
+    "url": "{{ site.url }}{{ site.baseurl }}{{ page.url }}"
+  }
+  </script>
+
+  <script defer src="{{ "/assets/js/vendors.min.js" | prepend: site.baseurl }}"></script>
+  <script defer src="{{ "/assets/js/app.min.js" | prepend: site.baseurl }}"></script>
+</head>
+
+<body class="research-page">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  {% include menu.html %}
+
+  <header class="research-hero">
+    <div class="research-hero-inner">
+      <div class="research-breadcrumb">
+        <a class="research-back-link" href="{{ "/#research" | prepend: site.baseurl }}">← Back to Portfolio</a>
+        <span class="meta-sep">/</span>
+        <a class="research-back-link" href="{{ "/research/" | prepend: site.baseurl }}">All Research</a>
+      </div>
+
+      <div class="research-meta-row">
+        {% if page.category %}
+          <span class="research-pill research-pill-accent">{{ page.category }}</span>
+        {% endif %}
+        {% if page.venue %}
+          <span class="research-pill">{{ page.venue }}</span>
+        {% endif %}
+        {% if page.reading_time %}
+          <span class="research-pill">{{ page.reading_time }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="research-hero-title">{{ page.title }}</h1>
+      {% if page.subtitle %}
+        <p class="research-hero-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+
+      <div class="research-hero-actions">
+        {% if page.pdf_en %}
+          <a class="contact-btn contact-btn-primary" href="{{ page.pdf_en }}" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use xlink:href="{{ "/assets/img/icons.svg#external-link" | prepend: site.baseurl }}"></use>
+            </svg>
+            <span>IEEE Paper (EN)</span>
+          </a>
+        {% endif %}
+        {% if page.pdf_es %}
+          <a class="contact-btn" href="{{ page.pdf_es }}" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use xlink:href="{{ "/assets/img/icons.svg#external-link" | prepend: site.baseurl }}"></use>
+            </svg>
+            <span>Paper (ES)</span>
+          </a>
+        {% endif %}
+        {% if page.repo %}
+          <a class="contact-btn" href="{{ page.repo }}" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use xlink:href="{{ "/assets/img/icons.svg#github" | prepend: site.baseurl }}"></use>
+            </svg>
+            <span>GitHub Repo</span>
+          </a>
+        {% endif %}
+        {% if page.huggingface %}
+          <a class="contact-btn project-hf-btn" href="{{ page.huggingface }}" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use xlink:href="{{ "/assets/img/icons.svg#external-link" | prepend: site.baseurl }}"></use>
+            </svg>
+            <span>Hugging Face</span>
+          </a>
+        {% endif %}
+      </div>
+
+      {% if page.metrics %}
+        <div class="research-metrics-grid">
+          {% for m in page.metrics %}
+            <div class="highlight-stat neumorphism-card">
+              <span class="highlight-stat-value">{{ m.value }}</span>
+              <span class="highlight-stat-label">{{ m.label }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="research-shell">
+    <aside class="research-toc-wrap" aria-label="Table of contents">
+      <div class="research-toc neumorphism-card">
+        <p class="research-toc-title">On This Page</p>
+        <nav id="research-toc-list" class="research-toc-list"></nav>
+      </div>
+    </aside>
+
+    <main class="research-main">
+      <article class="card neumorphism-card-big research-prose">
+        {{ content }}
+      </article>
+
+      <section class="card neumorphism-card-big research-next-card">
+        <div class="research-next-inner">
+          <div>
+            <p class="subsection-label">Continue Reading</p>
+            <h3>Explore more research &amp; engineering work</h3>
+          </div>
+          <div class="research-next-actions">
+            <a class="project-github-btn" href="{{ "/research/" | prepend: site.baseurl }}">All Research →</a>
+            <a class="project-github-btn" href="{{ "/#contact" | prepend: site.baseurl }}">Get in Touch</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="layout">
+    {% include footer.html %}
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button type="button" class="lightbox-close" aria-label="Close image preview">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+</body>
+</html>

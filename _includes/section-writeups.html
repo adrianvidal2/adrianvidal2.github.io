@@ -31,7 +31,10 @@
 {% endif %}
 
 {% if site.data.papers %}
-  <h3 class="subsection-label">Technical Papers</h3>
+  <div class="subsection-head">
+    <h3 class="subsection-label">Technical Papers &amp; Deep Dives</h3>
+    <a class="highlight-link subsection-all-link" href="{{ "/research/" | prepend: site.baseurl }}">View all research →</a>
+  </div>
   <div class="projects-wrapper">
     {% for paper in site.data.papers %}
       <div class="writeup-card paper-card neumorphism-card" data-aos="zoom-in-down">
@@ -50,17 +53,17 @@
           </div>
         {% endif %}
         <div class="project-links paper-links">
+          {% if paper.deep_dive %}
+            <a class="project-github-btn paper-primary-btn" href="{{ paper.deep_dive | prepend: site.baseurl }}">Read Deep Dive →</a>
+          {% endif %}
           {% if paper.pdf_en %}
-            <a class="project-github-btn paper-pdf-btn" href="{{ paper.pdf_en }}" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <use xlink:href="{{ "/assets/img/icons.svg#external-link" | prepend: site.baseurl }}"></use>
-              </svg>
-              Paper (EN)
+            <a class="project-github-btn" href="{{ paper.pdf_en }}" target="_blank" rel="noreferrer">
+              PDF (EN) ↗
             </a>
           {% endif %}
           {% if paper.pdf_es %}
             <a class="project-github-btn" href="{{ paper.pdf_es }}" target="_blank" rel="noreferrer">
-              Paper (ES)
+              PDF (ES) ↗
             </a>
           {% endif %}
           {% if paper.repo %}

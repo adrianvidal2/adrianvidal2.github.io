@@ -1,7 +1,9 @@
-# Technical research papers (IEEE format)
+# Technical research papers & deep-dive articles
 
 - title: "Aegis-GW: A Sovereign Zero-VRAM AI Control Plane, Reversible Anonymizer, and Cognitive MCP Firewall"
   venue: "IEEE Paper · 8 pages"
+  reading_time: "7 min deep dive · 0.0 MiB VRAM · 12.85 ms CPU p50"
+  deep_dive: /research/aegis-gw/
   summary: >-
     Presents a pure-Rust zero-VRAM AI security gateway combining Tier-0 SIMD redaction,
     pure-Rust document DLP, a distilled 140M Selective-INT8 ONNX encoder (12.85 ms CPU p50),
@@ -18,6 +20,8 @@
 
 - title: "Basalt-Edge: Lossless 95B MXFP4 MoE Inference on 12 GB VRAM Laptops"
   venue: "IEEE Paper"
+  reading_time: "7 min deep dive · up to 5.4× speedup · 0 B Swap"
+  deep_dive: /research/basalt-edge/
   summary: >-
     Introduces a 100% lossless three-tier NVMe-to-VRAM hierarchy using O_DIRECT + io_uring
     CQE streaming, global exclusive L1/L2 DDR5 caching, 4 KiB zero-copy ragged MXFP4

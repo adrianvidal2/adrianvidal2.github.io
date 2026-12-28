@@ -75,6 +75,11 @@ projects:
     forks: false
     projects: []
 
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+
 markdown: kramdown
 kramdown:
   input: GFM
