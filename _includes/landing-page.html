@@ -8,7 +8,7 @@
     </h1>
     <p class="landing-subtitle" aria-live="polite">
       <span id="txt-rotate" data-period="2200"
-        data-rotate='{{ site.typing_roles | default: "[\"Cybersecurity Consultant\", \"discover my work.\"]" }}'
+        data-rotate='{% if site.typing_roles %}{{ site.typing_roles }}{% else %}["{{ site.typing_text }}", "discover my work."]{% endif %}'
       ><span class="wrap">{{ site.typing_text }}</span></span>
     </p>
     <div class="landing-icons">
