@@ -20,7 +20,7 @@ metrics:
     label: "Zero-Copy Alignment (q256)"
 ---
 
-> **TL;DR:** `Mistral 5 Nano` (`95B-A7B`, 29 MoE layers × 512 experts, `k=16`) weighs **55.15 GiB** in native OCP MXFP4. On a consumer **12 GB VRAM / 32 GB RAM** laptop, ~70% of experts must remain on NVMe. **`basalt-edge`** replaces page-cache-thrashing `mmap` spills with a **100% lossless** three-tier storage, cache, and speculation engine—taking decode throughput from `6.25 tok/s` to **`35.8–81.6 tok/s` cooled steady state** (**`43.9–103.5 tok/s` SLC peak**), **64K INT8 KV context**, and **0 B swap growth**.
+> **Abstract:** `Mistral 5 Nano` (`95B-A7B`, 29 MoE layers × 512 experts, `k=16`) weighs **55.15 GiB** in native OCP MXFP4. On a consumer **12 GB VRAM / 32 GB RAM** laptop, ~70% of experts must remain on NVMe. **`basalt-edge`** replaces page-cache-thrashing `mmap` spills with a **100% lossless** three-tier storage, cache, and speculation engine—taking decode throughput from `6.25 tok/s` to **`35.8–81.6 tok/s` cooled steady state** (**`43.9–103.5 tok/s` SLC peak**), **64K INT8 KV context**, and **0 B swap growth**.
 
 ## Why Standard `mmap` Collapses Under Partial-NVMe MoE
 

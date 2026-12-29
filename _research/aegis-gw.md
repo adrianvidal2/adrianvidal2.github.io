@@ -21,7 +21,7 @@ metrics:
     label: "Blind Clinical PII NER"
 ---
 
-> **TL;DR:** Most AI guardrail stacks burn gigabytes of GPU VRAM on secondary judge LLMs—competing directly with the production inference engines they are supposed to protect. **`aegis-gw`** (`35,315 LoC`, 12 crates, `63 MiB` Distroless container) replaces that paradigm with a pure-Rust, **0.0 MiB GPU VRAM** control plane powered by a distilled **140M Selective-INT8 ONNX encoder** (`Aegis-Encoder v6.3`) executing multilingual PII NER, pairwise indirect prompt injection (XPIA) detection, and MCP tool-poisoning defense in a single **`12.85 ms` CPU pass**.
+> **Abstract:** Most AI guardrail stacks burn gigabytes of GPU VRAM on secondary judge LLMs—competing directly with the production inference engines they are supposed to protect. **`aegis-gw`** (`35,315 LoC`, 12 crates, `63 MiB` Distroless container) replaces that paradigm with a pure-Rust, **0.0 MiB GPU VRAM** control plane powered by a distilled **140M Selective-INT8 ONNX encoder** (`Aegis-Encoder v6.3`) executing multilingual PII NER, pairwise indirect prompt injection (XPIA) detection, and MCP tool-poisoning defense in a single **`12.85 ms` CPU pass**.
 
 ## The Problem with GPU-Heavy Guardrails
 

@@ -1,10 +1,27 @@
 <h2 class="title">{{ site.skills_title }}</h2>
 
-<div class="projects-wrapper">
+<div class="skills-bento">
   {% for group in site.data.skills %}
-    <div class="skill-group neumorphism-card" data-aos="zoom-in-down">
-      <h3>{{ group.title }}</h3>
+    <div class="skill-group neumorphism-card" data-aos="fade-up">
+      <div class="skill-group-head">
+        <div class="skill-group-title-wrap">
+          {% if group.icon %}
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <use xlink:href="{{ '/assets/img/icons.svg#' | append: group.icon | prepend: site.baseurl }}"></use>
+              </svg>
+            </span>
+          {% endif %}
+          <h3>{{ group.title }}</h3>
+        </div>
+        {% if group.index %}
+          <span class="skill-index">{{ group.index }}</span>
+        {% endif %}
+      </div>
       <div class="skill-chips">
+        {% for item in group.core %}
+          <span class="skill-chip skill-chip-core">{{ item }}</span>
+        {% endfor %}
         {% for item in group.items %}
           <span class="skill-chip">{{ item }}</span>
         {% endfor %}

@@ -1,11 +1,14 @@
-# Skill categories rendered as cards in the Skills section
+# Skill categories rendered as clean bento cards in the Skills section
 
-- title: Offensive & Defensive Security
-  items:
+- index: "01"
+  title: Offensive & Defensive Security
+  icon: shield
+  core:
     - Penetration Testing
     - Bug Bounty
     - AI Red Teaming
     - MCP Security
+  items:
     - Document DLP
     - Wazuh SIEM
     - Burp Suite
@@ -13,27 +16,33 @@
     - Nmap
     - Kali Linux
 
-- title: AI, ML & Guardrails
-  items:
+- index: "02"
+  title: AI, ML & Guardrails
+  icon: cpu
+  core:
     - Local LLMs & Fine-Tuning
     - AI Guardrails
     - Prompt Injection (XPIA)
+    - ONNX Runtime
+  items:
     - PII NER
     - Multi-Agent Systems
     - PyTorch
-    - ONNX Runtime
     - Unsloth
     - vLLM
     - llama.cpp
     - HuggingFace
     - LangChain
 
-- title: Languages & Systems
-  items:
+- index: "03"
+  title: Languages & Systems
+  icon: terminal
+  core:
     - Rust
     - C++
     - CUDA
     - Python
+  items:
     - TypeScript
     - JavaScript
     - Next.js
@@ -42,16 +51,17 @@
     - Bash
     - Linux (io_uring)
 
-- title: Cloud, DevOps & Data
-  items:
+- index: "04"
+  title: Cloud, DevOps & Data
+  icon: cloud
+  core:
     - Docker
     - Kubernetes
-    - Helm
     - CI/CD
+    - AWS / Azure / GCP
+  items:
+    - Helm
     - Git
-    - AWS
-    - Azure
-    - GCP
     - Redis
     - Elasticsearch
     - PostgreSQL
